@@ -1,0 +1,48 @@
+@LedgerAPI_HostAddress = https://localhost:7247
+
+GET {{LedgerAPI_HostAddress}}/api/v1/entity
+
+###
+
+POST {{LedgerAPI_HostAddress}}/api/v1/entity
+Content-Type: application/json
+{
+  "Id": 1,
+  "Name": "Thomas Leclercq",
+  "Date": "2026-02-18"
+}
+
+###
+
+POST {{LedgerAPI_HostAddress}}/api/v1/currency
+Content-Type: application/json
+
+{
+  "Id": 1,
+  "Code": "NZD",
+  "Symbol": "$"
+}
+
+###
+
+POST {{LedgerAPI_HostAddress}}/api/v1/account-type
+Content-Type: application/json
+{
+  "Id": 5,
+  "Type": "Expenses"
+}
+
+###
+
+POST {{LedgerAPI_HostAddress}}/api/v1/account
+Content-Type: application/json
+{
+  "Id": 1,
+  "Name": "Expenses Overdue",
+  "AccountNumber": "00000000-0000-0000-0000-000000000000",
+  "Balance": 0.00,
+  "AccountType": 1,
+  "Entity": 1
+}
+
+###
